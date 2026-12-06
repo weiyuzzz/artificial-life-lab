@@ -6,4 +6,5 @@ dist/
 .pnpm-store/
 .cache/
 .icp/
-/deployed/
+# deployed/backend.most is the backend stable-compatibility baseline
+# (mops.toml [canisters.backend.check-stable]) and is intentionally tracked.

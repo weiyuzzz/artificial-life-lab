@@ -3,7 +3,7 @@
 一个在浏览器里实时运行的人工生命模拟器：植物、食草动物、食肉动物带着可遗传的基因组和小神经网络，在自然选择下觅食、捕猎、逃跑、繁殖和死亡。模拟全部在前端运行，后端（ICP / Motoko）只负责保存实验和快照。
 
 > 来源：由 Caffeine 项目导出，2026-11-20 导入 GitHub，此后未持续维护。
-> 当前状态：无 LICENSE、无 CI、无本地验证记录，接手前请先跑通 P0 验证（见下）。
+> 当前状态：LICENSE 为 MIT，CI 已配；前后端均已本地验证通过（2026-12-06，见“已知问题”）。
 
 ## 功能
 
@@ -84,12 +84,12 @@ tests/e2e/      3 个 Caffeine 生成的端到端用例（lab-runs、save-experi
 
 ## 已知问题
 
-- 无 README、无 LICENSE、无 CI 是本次清理前就存在的问题；LICENSE 待定，公开仓库默认保留所有权利，复用前请先确定。
-- 构建产物（`src/frontend/dist/`、`src/backend/dist/*.wasm` / `*.most`、`deployed/`、`.old/`、`tests/e2e/.cache/`）已在 2026-12-06 的清理提交中移除，`.gitignore` 已覆盖 `dist/`、`.old/`、`/deployed/`、`.cache/`，重新构建不会再把它们提交进来。
-- 清理时已核对：三个 `backend.most` 是同一文件（SHA 相同），`mops.toml` 的 `[canisters.backend.check-stable]` 已改到 `src/backend/dist/backend.most`，`.old/` 已删除。
+- LICENSE 为 MIT（2026-12-06 定），CI 见 `.github/workflows/ci.yml`，前后端均已本地验证通过（见下）。
+- 构建产物（`src/frontend/dist/`、`src/backend/dist/*.wasm` / `*.most`、`.old/`、`tests/e2e/.cache/`）已在 2026-12-06 的清理提交中移除，`.gitignore` 已覆盖 `dist/`、`.old/`、`.cache/`，重新构建不会再把它们提交进来。`deployed/backend.most` 除外，它是后端 stable 兼容基线，见下条。
+- 后端验证纠正（2026-12-06）：清理时误删了 stable 基线，导致 `mops check` 跳过 stable 检查、`mops build` 不出 wasm（仍返回 0）。已纠正：`deployed/backend.most` 按原内容恢复（SHA 与原来一致），`mops.toml` 的 `[canisters.backend.check-stable]` 指向它，`.gitignore` 不再忽略 `deployed/`。此后 `mops check` / `check-stable` / `build` / `lint` 均通过，构建出的 `backend.wasm` 与原来提交的字节一致，`backend.did` 与原来提交的一致。
 - i18n 有已知缺口：ParamsTable 与 EnvironmentPanel 对部分环境参数会回退到原始英文 key，补专用 key 后需做一次中英全量扫。
 - 引擎目前没有单元测试，只有 3 个 e2e 用例；e2e 依赖 `@e2e-dev/web` 与 PocketIC sidecar，不是普通 Playwright。
 
 ## License
 
-待定（TBD）。定下来之前不要假设为开源许可。
+MIT License，见 [LICENSE](LICENSE)。

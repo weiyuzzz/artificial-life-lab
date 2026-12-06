@@ -11,7 +11,7 @@ check-wasm = true
 main = "src/backend/main.mo"
 
 [canisters.backend.check-stable]
-path = "src/backend/dist/backend.most"
+path = "deployed/backend.most"
 
 [canisters.backend.migrations]
 chain = "src/backend/migrations"
