@@ -31,9 +31,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # No `version:` here: package.json already pins pnpm via
+      # `packageManager` (10.26.1), and action-setup errors with
+      # "Multiple versions of pnpm specified" if both are given.
       - uses: pnpm/action-setup@v4
-        with:
-          version: 10.26.1
       - uses: actions/setup-node@v4
         with:
           node-version: 22
